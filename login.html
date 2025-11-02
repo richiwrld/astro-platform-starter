@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Login</title>
+</head>
+<body>
+
+    <!-- Start | Icon Group -->
+    <svg class="m-0 position-absolute bottom-0 start-0" xmlns="http://www.w3.org/2000/svg" width="0" height="0" tabindex="-1" aria-hidden="true" style="width:0;height:0;bottom:0;left:0;position:absolute">
+        <symbol id="ic_facebook" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+        </symbol>
+        <symbol id="ic_google" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"/>
+        </symbol>
+    </svg>
+    <!-- End | Icon Group -->
+
+    <div class="login-container d-flex justify-content-center align-items-center min-vh-100 py-3">
+        <div class="card p-3 p-sm-4 shadow-sm my-auto">
+            <h3 class="text-center mb-4">Login</h3>
+            <form id="loginForm" novalidate>
+                <!-- Email -->
+                <div class="mb-3">
+                    <input type="email" class="form-control" id="email" placeholder="Email" required />
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-2 position-relative">
+                    <input type="password" class="form-control" id="password" placeholder="Password" required minlength="6" />
+                    <i class="bi bi-eye-slash toggle-password" id="togglePassword"></i>
+                    <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+
+                <div class="text-end mb-3">
+                    <a href="#" class="text-decoration-none small text-primary">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
+
+                <div class="text-center">
+                    <small>Don't have an account? <a href="signup.html">Signup</a></small>
+                </div>
+
+                <div class="divider mt-2 mb-3 text-center"><span>Or</span></div>
+
+                <button type="button" class="btn btn-primary w-100 mb-2 d-flex align-items-center justify-content-center gap-2">
+                    <svg class="icon"><use href="#ic_facebook"></use></svg>
+                    Login with Facebook
+                </button>
+                <button type="button" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2">
+                    <svg class="icon"><use href="#ic_google"></use></svg>
+                    Login with Google
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.getElementById("loginForm");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        // Toggle password visibility
+        togglePassword.addEventListener("click", () => {
+            const type = password.getAttribute("type") === "password" ? "text" : "password";
+            password.setAttribute("type", type);
+            togglePassword.classList.toggle("bi-eye");
+            togglePassword.classList.toggle("bi-eye-slash");
+        });
+
+        // Real-time validation and hide icon on error
+        password.addEventListener("input", () => {
+            if (password.value.length < 6) {
+                password.classList.add("is-invalid");
+                togglePassword.classList.add("hidden");
+            } else {
+                password.classList.remove("is-invalid");
+                togglePassword.classList.remove("hidden");
+            }
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            let valid = true;
+            // Email validation
+            if (!email.value.match(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)) {
+                email.classList.add("is-invalid");
+                valid = false;
+            } else {
+                email.classList.remove("is-invalid");
+            }
+            // Password validation
+            if (password.value.length < 6) {
+                password.classList.add("is-invalid");
+                togglePassword.classList.add("hidden");
+                valid = false;
+            } else {
+                password.classList.remove("is-invalid");
+                togglePassword.classList.remove("hidden");
+            }
+            if (valid) {
+                alert("Login successful!");
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
